@@ -2,6 +2,10 @@
 
 Sierrayai is a mobile-first publishing app for `sierrayai.com` with the subtitle _eyes on Sierra Leone_. It runs on Node.js, Express, EJS, and SQLite and presents posts in a narrow phone-style feed.
 
+Compliance readiness:
+
+- [docs/compliance/](/Users/wiardvasen/sierrayai/docs/compliance/)
+
 ## Local start on murende
 
 The source app lives in:
