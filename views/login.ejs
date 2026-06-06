@@ -1,0 +1,24 @@
+<section class="card form-card">
+  <h2>Admin login</h2>
+  <p class="helper-text">Log in to manage and delete posts.</p>
+
+  <% if (error) { %>
+    <div class="inline-error"><%= error %></div>
+  <% } %>
+
+  <form method="post" action="/login" class="stack-form">
+    <input type="hidden" name="csrfToken" value="<%= csrfToken %>">
+
+    <label>
+      <span>Username</span>
+      <input type="text" name="username" value="<%= form.username %>" autocomplete="username" required>
+    </label>
+
+    <label>
+      <span>Password</span>
+      <input type="password" name="password" autocomplete="current-password" required>
+    </label>
+
+    <button type="submit">Sign in</button>
+  </form>
+</section>

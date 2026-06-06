@@ -1,0 +1,53 @@
+<section class="card pool-card pool-hero">
+  <p class="pool-status-badge">Free prediction game. No bets. No money prizes.</p>
+  <h2>World Cup Pool</h2>
+  <p>Predict the scores. Climb the table.</p>
+  <div class="pool-actions">
+    <a class="primary-link-button" href="/pool/join">Join the pool</a>
+    <a class="secondary-link-button" href="/pool/predictions">My predictions</a>
+    <a href="/pool/leaderboard">Leaderboard</a>
+    <a href="/pool/rules">Rules</a>
+  </div>
+  <% if (poolPlayer) { %>
+    <form method="post" action="/pool/logout" class="inline-form">
+      <input type="hidden" name="csrfToken" value="<%= csrfToken %>">
+      <button type="submit" class="ghost-button">Pool logout</button>
+    </form>
+  <% } %>
+</section>
+
+<section class="card pool-card">
+  <h3>Upcoming matches</h3>
+  <div class="pool-match-list">
+    <% if (!upcomingMatches.length) { %>
+      <p class="helper-text">No matches are available yet. Ask an admin to seed the World Cup schedule.</p>
+    <% } %>
+    <% upcomingMatches.forEach((match) => { %>
+      <article class="pool-match-card">
+        <div class="pool-match-meta">
+          <span>Match <%= match.fifa_match_no %></span>
+          <span><%= match.stage %><%= match.group_code ? ` · Group ${match.group_code}` : '' %></span>
+          <time datetime="<%= match.kickoff_iso %>" data-local-time><%= match.kickoff_utc %> UTC</time>
+        </div>
+        <div class="pool-teams"><strong><%= match.home_label %></strong><span>v</span><strong><%= match.away_label %></strong></div>
+        <p class="helper-text"><%= match.venue_name %><%= match.venue_city ? `, ${match.venue_city}` : '' %></p>
+      </article>
+    <% }) %>
+  </div>
+</section>
+
+<section class="card pool-card">
+  <h3>Top 10</h3>
+  <ol class="pool-leaderboard">
+    <% if (!leaderboard.length) { %>
+      <li>No players yet.</li>
+    <% } %>
+    <% leaderboard.forEach((player) => { %>
+      <li>
+        <span class="pool-rank">#<%= player.rank %></span>
+        <strong><%= player.display_name %></strong>
+        <span class="pool-points"><%= player.total_points %> pts</span>
+      </li>
+    <% }) %>
+  </ol>
+</section>

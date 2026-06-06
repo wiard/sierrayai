@@ -1,0 +1,41 @@
+# Secrets and environment
+.env
+.env.*
+
+# Dependencies
+node_modules/
+
+# Runtime data and databases
+data/
+uploads/
+sessions/
+*.db
+*.sqlite
+*.sqlite3
+
+# Logs and process files
+*.log
+*.pid
+
+# Backups, temporary files, and local artifacts
+*.bak
+*.backup
+*.backup*
+*.tmp
+*.tar.gz
+.DS_Store
+coverage/
+
+# Live historical backup directories/files
+views.backup*/
+*.bak_*
+*.pre-reaction-fix
+public/*.backup*
+views/*.backup*
+package*.backup*
+README.md.backup*
+app.js.backup*
+
+# Non-live auxiliary files not included in public-site repository
+data-seed/
+deploy/

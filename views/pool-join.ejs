@@ -1,0 +1,33 @@
+<section class="card form-card pool-card">
+  <h2>Join the World Cup Pool</h2>
+  <% if (loginMode === 'code') { %>
+    <p class="helper-text">Enter your name, email and pool code to join.</p>
+  <% } else { %>
+    <p class="helper-text">Enter your display name and email. Your email is only used for a one-time login link and is never shown publicly.</p>
+  <% } %>
+  <p class="pool-status-badge">Free prediction game. No bets. No money prizes.</p>
+
+  <% if (error) { %><div class="inline-error"><%= error %></div><% } %>
+  <% if (successMessage) { %><div class="inline-success"><%= successMessage %></div><% } %>
+
+  <form method="post" action="/pool/join" class="stack-form">
+    <input type="hidden" name="csrfToken" value="<%= csrfToken %>">
+    <label>
+      <span>Name</span>
+      <input type="text" name="display_name" maxlength="40" value="<%= form.display_name %>" required>
+    </label>
+    <label>
+      <span>Email</span>
+      <input type="email" name="email" value="<%= form.email %>" required>
+    </label>
+    <% if (loginMode === 'code') { %>
+      <label>
+        <span>Pool code</span>
+        <input type="password" name="pool_code" value="<%= form.pool_code %>" autocomplete="off" required>
+      </label>
+      <button type="submit">Join</button>
+    <% } else { %>
+      <button type="submit">Send pool link</button>
+    <% } %>
+  </form>
+</section>

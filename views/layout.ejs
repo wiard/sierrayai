@@ -1,0 +1,43 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title><%= pageTitle ? `${pageTitle} | Sierrayai` : 'Sierrayai' %></title>
+    <link rel="stylesheet" href="/static/styles.css">
+    <% if (typeof pageScript !== 'undefined' && pageScript) { %>
+      <script src="/static/<%= pageScript %>" defer></script>
+    <% } %>
+  </head>
+  <body>
+    <div class="page-shell">
+      <header class="site-header card">
+        <a class="brand-link" href="/">
+          <h1>Sierrayai</h1>
+          <p class="tagline"><em>eyes on Sierra Leone</em></p>
+        </a>
+        <nav class="top-nav">
+          <a href="/">Home</a>
+          <a href="/pool">Pool</a>
+          <% if (isAuthenticated) { %>
+            <a href="/admin">Admin</a>
+            <form method="post" action="/logout" class="inline-form">
+              <input type="hidden" name="csrfToken" value="<%= csrfToken %>">
+              <button type="submit" class="ghost-button">Logout</button>
+            </form>
+          <% } else { %>
+            <a href="/login">Login</a>
+          <% } %>
+        </nav>
+      </header>
+
+      <% if (flash) { %>
+        <div class="flash flash-<%= flash.type %> card"><%= flash.message %></div>
+      <% } %>
+
+      <main>
+        <%- body %>
+      </main>
+    </div>
+  </body>
+</html>

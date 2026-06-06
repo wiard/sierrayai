@@ -1,0 +1,251 @@
+
+<section class="card pool-card pool-admin-section">
+  <h2>World Cup Pool</h2>
+  <p class="helper-text"><%= poolSummary.matchCount %>/<%= poolSummary.expectedMatches %> matches seeded · <%= poolSummary.playerCount %> players · <%= poolSummary.predictionCount %> predictions.</p>
+  <div class="pool-actions">
+    <a class="primary-link-button" href="/admin/pool">Open pool admin</a>
+    <a href="/pool">View public pool</a>
+  </div>
+</section>
+
+<section class="card form-card admin-card">
+  <h2>Create a new post</h2>
+  <p class="helper-text">Text is optional. Use the ImgBB field for images and the YouTube field for videos.</p>
+
+  <% if (postError) { %>
+    <div class="inline-error"><%= postError %></div>
+  <% } %>
+
+  <form method="post" action="/admin/posts" class="stack-form">
+    <input type="hidden" name="csrfToken" value="<%= csrfToken %>">
+    <input type="hidden" name="filter" value="<%= filter %>">
+
+    <label>
+      <span>Topic</span>
+      <select name="topic">
+        <% topicOptions.forEach((topicOption) => { %>
+          <option value="<%= topicOption.value %>" <%= form.topic === topicOption.value ? 'selected' : '' %>><%= topicOption.label %></option>
+        <% }) %>
+      </select>
+    </label>
+
+    <label>
+      <span>Write something</span>
+      <textarea name="body" rows="6" placeholder="Write your post here..."><%= form.body %></textarea>
+    </label>
+
+    <label>
+      <span>ImgBB link</span>
+      <input type="text" name="imageUrl" value="<%= form.imageUrl %>" placeholder="Paste an imgbb.com or i.ibb.co link...">
+    </label>
+
+    <label>
+      <span>YouTube link</span>
+      <input type="text" name="youtubeUrl" value="<%= form.youtubeUrl %>" placeholder="Paste a youtube.com or youtu.be link...">
+    </label>
+
+    <button type="submit">Publish</button>
+  </form>
+</section>
+
+<section class="card form-card music-admin-section">
+  <h2>Music player</h2>
+  <p class="helper-text">Add either direct HTTPS audio file links or public SoundCloud track, playlist, or share links for the homepage playlist. No uploads and no autoplay in this first version.</p>
+
+  <% if (musicError) { %>
+    <div class="inline-error"><%= musicError %></div>
+  <% } %>
+
+  <form method="post" action="/admin/music/tracks" class="stack-form">
+    <input type="hidden" name="csrfToken" value="<%= csrfToken %>">
+    <input type="hidden" name="filter" value="<%= filter %>">
+
+    <label>
+      <span>Title</span>
+      <input type="text" name="title" value="<%= musicForm.title %>" placeholder="Track title">
+    </label>
+
+    <label>
+      <span>Artist</span>
+      <input type="text" name="artist" value="<%= musicForm.artist %>" placeholder="Artist name (optional)">
+    </label>
+
+    <label>
+      <span>Audio link or SoundCloud link</span>
+      <input type="text" name="audioUrl" value="<%= musicForm.audioUrl %>" placeholder="https://example.com/song.mp3 or https://soundcloud.com/artist/track">
+    </label>
+
+    <label>
+      <span>Cover image link, optional</span>
+      <input type="text" name="coverUrl" value="<%= musicForm.coverUrl %>" placeholder="https://example.com/cover.jpg">
+    </label>
+
+    <label>
+      <span>Sort order</span>
+      <input type="number" name="sortOrder" value="<%= musicForm.sortOrder %>" step="1">
+    </label>
+
+    <label class="checkbox-row">
+      <input type="checkbox" name="isActive" value="1" <%= musicForm.isActive ? 'checked' : '' %>>
+      <span>Active</span>
+    </label>
+
+    <button type="submit">Add track</button>
+  </form>
+
+  <div class="music-admin-list">
+    <% if (!musicTracks.length) { %>
+      <article class="music-admin-track">
+        <p class="post-meta">No tracks added yet.</p>
+      </article>
+    <% } %>
+
+    <% musicTracks.forEach((track) => { %>
+      <article class="music-admin-track">
+        <div class="music-admin-track-header">
+          <div>
+            <h3><%= track.title %></h3>
+            <p class="helper-text"><%= track.artist || 'No artist set' %></p>
+          </div>
+          <span class="music-track-status <%= track.is_active ? 'is-active' : 'is-inactive' %>">
+            <%= track.is_active ? 'Active' : 'Inactive' %>
+          </span>
+        </div>
+
+        <dl class="post-details">
+          <div>
+            <dt>Source URL</dt>
+            <dd><%= track.source_url || track.audio_url || 'None' %></dd>
+          </div>
+          <div>
+            <dt>Source</dt>
+            <dd><%= track.source_type %></dd>
+          </div>
+          <div>
+            <dt>Embed title</dt>
+            <dd><%= track.embed_title || 'None' %></dd>
+          </div>
+          <div>
+            <dt>Cover URL</dt>
+            <dd><%= track.cover_url || 'None' %></dd>
+          </div>
+          <div>
+            <dt>Sort order</dt>
+            <dd><%= track.sort_order %></dd>
+          </div>
+          <div>
+            <dt>Created</dt>
+            <dd><time datetime="<%= track.created_at %>"><%= track.created_at %></time></dd>
+          </div>
+        </dl>
+
+        <div class="music-admin-actions">
+          <form method="post" action="/admin/music/tracks/<%= track.id %>/toggle" class="inline-form">
+            <input type="hidden" name="csrfToken" value="<%= csrfToken %>">
+            <input type="hidden" name="filter" value="<%= filter %>">
+            <button type="submit" class="secondary-button"><%= track.is_active ? 'Deactivate' : 'Activate' %></button>
+          </form>
+
+          <form method="post" action="/admin/music/tracks/<%= track.id %>/delete" class="inline-form">
+            <input type="hidden" name="csrfToken" value="<%= csrfToken %>">
+            <input type="hidden" name="filter" value="<%= filter %>">
+            <button type="submit" class="danger-button">Delete</button>
+          </form>
+        </div>
+      </article>
+    <% }) %>
+  </div>
+</section>
+
+<section class="card filter-card">
+  <div class="filter-row">
+    <div>
+      <h3>Posts</h3>
+      <p class="helper-text">Review active and expired public posts without revealing email addresses.</p>
+    </div>
+    <div class="filter-links">
+      <a class="<%= filter === 'active' ? 'active-filter' : '' %>" href="/admin?filter=active">Active</a>
+      <a class="<%= filter === 'expired' ? 'active-filter' : '' %>" href="/admin?filter=expired">Expired</a>
+      <a class="<%= filter === 'all' ? 'active-filter' : '' %>" href="/admin?filter=all">All</a>
+    </div>
+  </div>
+
+  <form method="post" action="/admin/posts/cleanup-expired" class="cleanup-form">
+    <input type="hidden" name="csrfToken" value="<%= csrfToken %>">
+    <button type="submit" class="secondary-button">Delete expired posts now</button>
+  </form>
+</section>
+
+<section class="feed-stack">
+  <% if (!posts.length) { %>
+    <article class="card empty-state">
+      <p>No posts in this view.</p>
+    </article>
+  <% } %>
+
+  <% posts.forEach((post) => { %>
+    <article class="card post-card">
+      <div class="topic-banner topic-<%= post.topic || 'general' %>">
+        <%= topicLabels[post.topic] || 'General' %>
+      </div>
+
+      <% if (post.body) { %>
+        <p class="post-body"><%= post.body %></p>
+      <% } %>
+
+      <% if (post.media_type === 'youtube' && post.embed_url) { %>
+        <div class="video-frame">
+          <iframe
+            src="<%= post.embed_url %>"
+            title="YouTube video"
+            loading="lazy"
+            referrerpolicy="strict-origin-when-cross-origin"
+            allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
+            allowfullscreen
+          ></iframe>
+        </div>
+      <% } %>
+
+      <% if (post.media_type === 'image' && post.embed_url) { %>
+        <img class="post-image" src="<%= post.embed_url %>" alt="Posted image" loading="lazy">
+      <% } %>
+
+      <dl class="post-details">
+        <div>
+          <dt>Topic</dt>
+          <dd><%= topicLabels[post.topic] || 'General' %></dd>
+        </div>
+        <div>
+          <dt>Created</dt>
+          <dd><time datetime="<%= post.created_at %>"><%= post.created_at %></time></dd>
+        </div>
+        <div>
+          <dt>Expires</dt>
+          <dd><time datetime="<%= post.expires_at %>"><%= post.expires_at %></time></dd>
+        </div>
+        <div>
+          <dt>Media</dt>
+          <dd><%= post.media_type %></dd>
+        </div>
+        <div>
+          <dt>Words</dt>
+          <dd><%= post.word_count || 0 %></dd>
+        </div>
+        <div>
+          <dt>Status</dt>
+          <dd><%= post.is_expired ? 'expired' : post.status %></dd>
+        </div>
+      </dl>
+
+      <div class="post-footer">
+        <p class="post-meta"><%= post.is_expired ? 'Expired post' : 'Auto-expires after 48 hours' %></p>
+        <form method="post" action="/admin/posts/<%= post.id %>/delete" class="inline-form">
+          <input type="hidden" name="csrfToken" value="<%= csrfToken %>">
+          <input type="hidden" name="filter" value="<%= filter %>">
+          <button type="submit" class="danger-button">Delete</button>
+        </form>
+      </div>
+
+    </article>
+  <% }) %>
+</section>

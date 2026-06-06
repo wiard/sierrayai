@@ -1,0 +1,70 @@
+<section class="card pool-card pool-admin-section">
+  <h2>World Cup Pool</h2>
+  <p class="helper-text"><%= summary.matchCount %>/<%= summary.expectedMatches %> matches · <%= summary.playerCount %> players · <%= summary.predictionCount %> predictions · lock <%= lockMinutes %> minutes before kickoff.</p>
+  <p class="helper-text">Login mode: <strong><%= poolLoginMode %></strong>. <% if (poolLoginMode === 'code') { %>The pool access code lives only in server-side <code>.env</code> and is never shown in the browser. <% if (!poolAccessCodeConfigured) { %>It still needs to be configured before code login can work.<% } %><% } else { %>Magic-link login stays available for later SMTP use.<% } %></p>
+  <div class="pool-actions">
+    <form method="post" action="/admin/pool/seed-worldcup2026" class="inline-form">
+      <input type="hidden" name="csrfToken" value="<%= csrfToken %>">
+      <button type="submit">Seed World Cup 2026</button>
+    </form>
+    <form method="post" action="/admin/pool/recalculate" class="inline-form">
+      <input type="hidden" name="csrfToken" value="<%= csrfToken %>">
+      <button type="submit" class="secondary-button">Recalculate points</button>
+    </form>
+    <a href="/admin/pool/export.csv">Export leaderboard CSV</a>
+    <a href="/admin/pool/export.csv?type=predictions">Export predictions CSV</a>
+  </div>
+</section>
+
+<section class="card pool-card">
+  <h3>Leaderboard preview</h3>
+  <ol class="pool-leaderboard">
+    <% if (!leaderboard.length) { %><li>No players yet.</li><% } %>
+    <% leaderboard.forEach((player) => { %>
+      <li><span class="pool-rank">#<%= player.rank %></span><strong><%= player.display_name %></strong><span class="pool-points"><%= player.total_points %> pts</span></li>
+    <% }) %>
+  </ol>
+</section>
+
+<section class="pool-match-list">
+  <% if (!matches.length) { %>
+    <article class="card empty-state"><p>No World Cup matches seeded yet.</p></article>
+  <% } %>
+  <% matches.forEach((match) => { %>
+    <article class="card pool-match-card">
+      <div class="pool-match-meta">
+        <span>Match <%= match.fifa_match_no %></span>
+        <span><%= match.stage %><%= match.group_code ? ` · Group ${match.group_code}` : '' %></span>
+        <time datetime="<%= match.kickoff_iso %>" data-local-time><%= match.kickoff_utc %> UTC</time>
+        <span>Source: <%= match.kickoff_et %></span>
+        <span><%= match.venue_name %><%= match.venue_city ? `, ${match.venue_city}` : '' %></span>
+      </div>
+      <div class="pool-teams"><strong><%= match.home_label %></strong><span>v</span><strong><%= match.away_label %></strong></div>
+      <form method="post" action="/admin/pool/matches/<%= match.id %>/result" class="pool-score-inputs">
+        <input type="hidden" name="csrfToken" value="<%= csrfToken %>">
+        <label><span>Home</span><input type="number" min="0" max="30" step="1" name="home_score" value="<%= match.home_score ?? '' %>" required></label>
+        <label><span>Away</span><input type="number" min="0" max="30" step="1" name="away_score" value="<%= match.away_score ?? '' %>" required></label>
+        <label><span>Pen H</span><input type="number" min="0" max="30" step="1" name="penalty_home_score" value="<%= match.penalty_home_score ?? '' %>"></label>
+        <label><span>Pen A</span><input type="number" min="0" max="30" step="1" name="penalty_away_score" value="<%= match.penalty_away_score ?? '' %>"></label>
+        <button type="submit">Save result</button>
+      </form>
+      <form method="post" action="/admin/pool/matches/<%= match.id %>/clear-result" class="inline-form">
+        <input type="hidden" name="csrfToken" value="<%= csrfToken %>">
+        <button type="submit" class="danger-button">Clear result</button>
+      </form>
+      <details class="pool-team-edit">
+        <summary>Update teams/placeholders</summary>
+        <form method="post" action="/admin/pool/matches/<%= match.id %>/update-teams" class="stack-form">
+          <input type="hidden" name="csrfToken" value="<%= csrfToken %>">
+          <label><span>Home team</span><input type="text" name="home_team_name" value="<%= match.home_team_name || '' %>"></label>
+          <label><span>Home code</span><input type="text" name="home_team_code" value="<%= match.home_team_code || '' %>"></label>
+          <label><span>Home placeholder</span><input type="text" name="home_placeholder" value="<%= match.home_placeholder || '' %>"></label>
+          <label><span>Away team</span><input type="text" name="away_team_name" value="<%= match.away_team_name || '' %>"></label>
+          <label><span>Away code</span><input type="text" name="away_team_code" value="<%= match.away_team_code || '' %>"></label>
+          <label><span>Away placeholder</span><input type="text" name="away_placeholder" value="<%= match.away_placeholder || '' %>"></label>
+          <button type="submit" class="secondary-button">Update teams</button>
+        </form>
+      </details>
+    </article>
+  <% }) %>
+</section>

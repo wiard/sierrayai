@@ -1,0 +1,15 @@
+<section class="card pool-card">
+  <h2>Leaderboard</h2>
+  <p class="helper-text"><%= summary.playerCount %> players · <%= summary.predictionCount %> predictions</p>
+  <ol class="pool-leaderboard">
+    <% if (!leaderboard.length) { %><li>No players yet.</li><% } %>
+    <% leaderboard.forEach((player) => { %>
+      <li>
+        <span class="pool-rank">#<%= player.rank %></span>
+        <strong><%= player.display_name %></strong>
+        <span class="pool-points"><%= player.total_points %> pts</span>
+        <small><%= player.exact_scores %> exact · <%= player.correct_outcomes %> outcomes · <%= player.predictions_count %> picks</small>
+      </li>
+    <% }) %>
+  </ol>
+</section>

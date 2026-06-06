@@ -1,0 +1,155 @@
+<section class="card cta-card">
+  <div>
+    <h2>Place your message</h2>
+    <p class="helper-text">Share one message every 24 hours. Each post stays visible for 48 hours.</p>
+  </div>
+  <a class="primary-link-button" href="/request-link">Place your message</a>
+</section>
+
+<% if (musicTracks && musicTracks.length) { %>
+  <section class="card music-player-card">
+    <div class="music-player-heading">Listen now</div>
+    <div class="music-now-playing">
+      <img
+        class="music-cover <%= musicTracks[0].cover_url ? '' : 'music-cover-placeholder' %>"
+        <% if (musicTracks[0].cover_url) { %>src="<%= musicTracks[0].cover_url %>"<% } %>
+        alt="<%= musicTracks[0].cover_url ? `Cover image for ${musicTracks[0].title}` : '' %>"
+        loading="lazy"
+        data-music-cover
+      >
+      <div>
+        <div class="music-title" data-music-title><%= musicTracks[0].title %></div>
+        <div class="music-artist" data-music-artist><%= musicTracks[0].artist || 'Independent local track' %></div>
+        <div class="music-source-badge <%= musicTracks[0].source_type === 'soundcloud' ? '' : 'is-hidden' %>" data-music-source-badge>
+          SoundCloud
+        </div>
+      </div>
+    </div>
+    <audio
+      class="music-audio <%= musicTracks[0].source_type === 'soundcloud' ? 'is-hidden' : '' %>"
+      controls
+      preload="metadata"
+      data-music-audio
+      <% if (musicTracks[0].source_type !== 'soundcloud') { %>src="<%= musicTracks[0].audio_url %>"<% } %>
+    ></audio>
+    <div class="music-external-player soundcloud-player-wrap <%= musicTracks[0].source_type === 'soundcloud' ? '' : 'is-hidden' %>" data-music-external-player>
+      <iframe
+        class="music-embed-frame soundcloud-player"
+        title="SoundCloud player"
+        width="100%"
+        height="166"
+        scrolling="no"
+        frameborder="no"
+        loading="lazy"
+        allow="autoplay"
+        <% if (musicTracks[0].source_type === 'soundcloud') { %>src="<%= musicTracks[0].embed_url %>"<% } %>
+        data-music-embed
+      ></iframe>
+    </div>
+    <% if (musicTracks.length > 1) { %>
+      <div class="music-controls">
+        <button type="button" data-music-previous>Previous</button>
+        <button type="button" data-music-next>Next</button>
+      </div>
+    <% } %>
+    <ol class="music-playlist" aria-label="Playlist">
+      <% musicTracks.forEach((track, index) => { %>
+        <li>
+          <button
+            type="button"
+            class="music-playlist-item <%= index === 0 ? 'is-active' : '' %>"
+            data-track-index="<%= index %>"
+          >
+            <strong><%= track.title %></strong>
+            <% if (track.artist) { %>
+              <span><%= track.artist %></span>
+            <% } %>
+            <% if (track.source_type === 'soundcloud') { %>
+              <span class="music-source-badge">SoundCloud</span>
+            <% } %>
+          </button>
+        </li>
+      <% }) %>
+    </ol>
+    <script id="music-player-data" type="application/json"><%- musicTracksJson %></script>
+  </section>
+<% } %>
+
+<section class="feed-stack">
+  <% if (!posts.length) { %>
+    <article class="card empty-state">
+      <p>No active posts right now.</p>
+    </article>
+  <% } %>
+
+  <% posts.forEach((post) => { %>
+    <article class="card post-card" id="post-<%= post.id %>">
+      <div class="topic-banner topic-<%= post.topic || 'general' %>">
+        <%= topicLabels[post.topic] || 'General' %>
+      </div>
+
+      <% if (post.body) { %>
+        <p class="post-body"><%= post.body %></p>
+      <% } %>
+
+      <% if (post.media_type === 'youtube' && post.embed_url) { %>
+        <div class="video-frame">
+          <iframe
+            src="<%= post.embed_url %>"
+            title="YouTube video"
+            loading="lazy"
+            referrerpolicy="strict-origin-when-cross-origin"
+            allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
+            allowfullscreen
+          ></iframe>
+        </div>
+      <% } %>
+
+      <% if (post.media_type === 'image' && post.embed_url) { %>
+        <img class="post-image" src="<%= post.embed_url %>" alt="Posted image" loading="lazy">
+      <% } %>
+
+      <div class="post-reactions" aria-label="Post reactions">
+        <form method="post" action="/posts/<%= post.id %>/reactions" class="reaction-form">
+          <input type="hidden" name="csrfToken" value="<%= csrfToken %>">
+          <input type="hidden" name="reactionType" value="thumb">
+          <button
+            class="reaction-button reaction-thumb <%= post.viewer_reaction === 'thumb' ? 'is-active' : '' %>"
+            type="submit"
+            aria-label="Give a thumbs up to this post"
+            <%= post.viewer_is_owner ? 'disabled aria-disabled="true" title="You cannot react to your own post."' : '' %>
+          >
+            <span class="reaction-icon" aria-hidden="true">👍</span>
+            <span>Thumb</span>
+            <span class="reaction-count"><%= post.thumb_count %></span>
+          </button>
+        </form>
+        <form method="post" action="/posts/<%= post.id %>/reactions" class="reaction-form">
+          <input type="hidden" name="csrfToken" value="<%= csrfToken %>">
+          <input type="hidden" name="reactionType" value="heart">
+          <button
+            class="reaction-button reaction-heart <%= post.viewer_reaction === 'heart' ? 'is-active' : '' %>"
+            type="submit"
+            aria-label="Give a heart to this post"
+            <%= post.viewer_is_owner ? 'disabled aria-disabled="true" title="You cannot react to your own post."' : '' %>
+          >
+            <span class="reaction-icon" aria-hidden="true">❤️</span>
+            <span>Heart</span>
+            <span class="reaction-count"><%= post.heart_count %></span>
+          </button>
+        </form>
+      </div>
+
+      <% if (post.viewer_is_owner) { %>
+        <p class="reaction-note">You cannot react to your own post.</p>
+      <% } %>
+
+      <div class="post-footer stacky-footer">
+        <p class="post-meta">
+          <time datetime="<%= post.created_at %>"><%= post.created_at %></time>
+        </p>
+        <p class="post-note">Disappears after 48 hours</p>
+      </div>
+    </article>
+  <% }) %>
+</section>

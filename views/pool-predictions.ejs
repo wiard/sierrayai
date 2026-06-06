@@ -1,0 +1,42 @@
+<section class="card pool-card">
+  <h2>My predictions</h2>
+  <p class="helper-text">Signed in as <strong><%= poolPlayer.display_name %></strong>. Predictions lock <%= lockMinutes %> minutes before kickoff.</p>
+  <div class="filter-links pool-actions">
+    <a class="<%= filter === 'all' ? 'active-filter' : '' %>" href="/pool/predictions?filter=all">All</a>
+    <a class="<%= filter === 'upcoming' ? 'active-filter' : '' %>" href="/pool/predictions?filter=upcoming">Upcoming</a>
+    <a class="<%= filter === 'group' ? 'active-filter' : '' %>" href="/pool/predictions?filter=group">Group stage</a>
+    <a class="<%= filter === 'knockout' ? 'active-filter' : '' %>" href="/pool/predictions?filter=knockout">Knockout</a>
+    <a class="<%= filter === 'missing' ? 'active-filter' : '' %>" href="/pool/predictions?filter=missing">My missing predictions</a>
+  </div>
+</section>
+
+<section class="pool-match-list">
+  <% if (!groupedMatches.length) { %>
+    <article class="card empty-state"><p>No matches in this view.</p></article>
+  <% } %>
+  <% groupedMatches.forEach((group) => { %>
+    <h3 class="pool-date-heading"><time datetime="<%= group.dateKey %>" data-local-date><%= group.dateKey %></time></h3>
+    <% group.matches.forEach((match) => { %>
+      <article class="card pool-match-card <%= match.is_locked ? 'pool-locked' : '' %>">
+        <div class="pool-match-meta">
+          <span>Match <%= match.fifa_match_no %></span>
+          <span><%= match.stage %><%= match.group_code ? ` · Group ${match.group_code}` : '' %></span>
+          <time datetime="<%= match.kickoff_iso %>" data-local-time><%= match.kickoff_utc %> UTC</time>
+          <span><%= match.venue_name %><%= match.venue_city ? `, ${match.venue_city}` : '' %></span>
+          <span class="pool-status-badge"><%= match.prediction_status %></span>
+        </div>
+        <div class="pool-teams"><strong><%= match.home_label %></strong><span>v</span><strong><%= match.away_label %></strong></div>
+        <% if (match.result_set) { %>
+          <p class="helper-text">Result: <%= match.home_score %>-<%= match.away_score %> · Points: <%= match.points || 0 %></p>
+        <% } %>
+        <form method="post" action="/pool/predictions/<%= match.id %>" class="pool-score-inputs">
+          <input type="hidden" name="csrfToken" value="<%= csrfToken %>">
+          <input type="hidden" name="filter" value="<%= filter %>">
+          <label><span>Home score</span><input type="number" min="0" max="30" step="1" name="predicted_home_score" value="<%= match.predicted_home_score ?? '' %>" <%= match.is_locked ? 'disabled' : '' %> required></label>
+          <label><span>Away score</span><input type="number" min="0" max="30" step="1" name="predicted_away_score" value="<%= match.predicted_away_score ?? '' %>" <%= match.is_locked ? 'disabled' : '' %> required></label>
+          <button class="pool-save-button" type="submit" <%= match.is_locked ? 'disabled' : '' %>>Save</button>
+        </form>
+      </article>
+    <% }) %>
+  <% }) %>
+</section>

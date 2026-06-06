@@ -1,0 +1,49 @@
+<section class="card form-card">
+  <h2>Write your message</h2>
+  <p class="helper-text">Use up to 140 words and one YouTube or photo link. Your message stays visible for 48 hours.</p>
+
+  <% if (error) { %>
+    <div class="inline-error"><%= error %></div>
+  <% } %>
+
+  <% if (tokenStatus === 'valid') { %>
+    <form method="post" action="" class="stack-form word-form">
+      <input type="hidden" name="csrfToken" value="<%= csrfToken %>">
+
+      <label>
+        <span>Topic</span>
+        <select name="topic">
+          <% topicOptions.forEach((topicOption) => { %>
+            <option value="<%= topicOption.value %>" <%= form.topic === topicOption.value ? 'selected' : '' %>><%= topicOption.label %></option>
+          <% }) %>
+        </select>
+      </label>
+
+      <label>
+        <span>Write your message</span>
+        <textarea
+          name="body"
+          rows="6"
+          maxlength="1200"
+          placeholder="Up to 140 words..."
+          data-word-limit="140"
+          data-word-text="words used"
+        ><%= form.body %></textarea>
+      </label>
+
+      <p class="word-counter" data-word-counter>0 / 140 words used</p>
+
+      <label>
+        <span>YouTube or ImgBB/photo link</span>
+        <input type="text" name="mediaUrl" value="<%= form.mediaUrl %>" placeholder="Paste one YouTube or ImgBB link...">
+      </label>
+
+      <label class="honeypot-field" aria-hidden="true">
+        <span>Company</span>
+        <input type="text" name="company" value="" tabindex="-1" autocomplete="off">
+      </label>
+
+      <button type="submit">Place message</button>
+    </form>
+  <% } %>
+</section>

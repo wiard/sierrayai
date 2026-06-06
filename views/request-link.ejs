@@ -1,0 +1,33 @@
+<section class="card form-card">
+  <h2>Place your message</h2>
+  <p class="helper-text">Enter your email address and we will send you a one-time link to place one message.</p>
+
+  <% if (error) { %>
+    <div class="inline-error" role="alert" aria-live="polite">
+      <p class="inline-error-title">Please check and try again</p>
+      <p class="inline-error-copy"><%= error %></p>
+    </div>
+  <% } %>
+
+  <% if (successMessage) { %>
+    <div class="flash flash-success inline-flash"><%= successMessage %></div>
+  <% } %>
+
+  <form method="post" action="/request-link" class="stack-form">
+    <input type="hidden" name="csrfToken" value="<%= csrfToken %>">
+
+    <label>
+      <span>Enter your email address</span>
+      <input type="email" name="email" value="<%= form.email %>" autocomplete="email" required>
+    </label>
+
+    <label class="honeypot-field" aria-hidden="true">
+      <span>Website</span>
+      <input type="text" name="website" value="<%= form.website %>" tabindex="-1" autocomplete="off">
+    </label>
+
+    <p class="helper-text">We only use your email address to send your posting link. It is never shown publicly.</p>
+
+    <button type="submit">Send me a posting link</button>
+  </form>
+</section>
