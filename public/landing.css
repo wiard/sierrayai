@@ -79,6 +79,16 @@ a { color: inherit; text-decoration: none; }
   gap: 1.05rem;
   max-width: 64rem;
 }
+.compliance-banner-static {
+  display: inline-block;
+  margin: 0 0 1rem;
+  padding: 0.75rem 1rem;
+  border-radius: 999px;
+  background: #fff3cd;
+  color: #6b4f00;
+  font-size: 0.95rem;
+  line-height: 1.5;
+}
 .eyebrow {
   margin: 0;
   color: var(--blue);

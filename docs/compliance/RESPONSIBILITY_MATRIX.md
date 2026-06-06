@@ -1,5 +1,11 @@
 # SierraYai Responsibility Matrix
 
+This matrix should be read under the highest SierraYai role and responsibility framework:
+
+- [../../SIERRAYAI_CONSTITUTION.md](/Users/wiardvasen/sierrayai/SIERRAYAI_CONSTITUTION.md)
+
+The table below is intended as a practical role split derived from that constitutional layer.
+
 ## Purpose
 
 This document defines the intended responsibilities of SierraYai and its future licensed partners.
@@ -20,28 +26,34 @@ SierraYai provides software.
 
 Licensed partners provide regulated financial services.
 
+Customers own assets and authorize actions.
+
 ## Responsibility Matrix
 
-| Function | SierraYai | Licensed Partner | Bank / Mobile Money Provider |
-| --- | --- | --- | --- |
-| Community Platform | Primary | No | No |
-| User Interface | Primary | Optional | No |
-| Transaction Visibility | Primary | Optional | No |
-| Audit Records | Primary | Optional | No |
-| Wallet Ownership Verification | Primary (technical) | Review if required | No |
-| KYC Decision | Support Only | Primary | No |
-| AML Decision | Support Only | Primary | No |
-| Sanctions Screening | Support Only | Primary | No |
-| PEP Screening | Support Only | Primary | No |
-| Suspicious Activity Reporting | No | Primary | Optional |
-| Settlement | No | Primary | Primary |
-| Custody | No | Primary | Primary |
-| Mobile Money Execution | No | Primary | Primary |
-| Bank Transfers | No | Primary | Primary |
-| Regulatory Reporting | No | Primary | Optional |
-| Customer Funds | No | Primary | Primary |
-| Consumer Protection Obligations | Support | Primary | Optional |
-| Complaints Handling | Shared | Primary | Optional |
+| Function | Customer | SierraYai | Licensed Partner | Bank / Mobile Money Provider |
+| --- | --- | --- | --- | --- |
+| Asset Ownership | Primary | No | No | No |
+| Customer Authorization | Primary | Support Workflow | Optional | No |
+| Wallet Control | Primary | No | Review if required | No |
+| User Interface | Uses | Primary | Optional | No |
+| Routing | Authorizes | Primary | Review / approve where required | No |
+| Orchestration | No | Primary | Optional | No |
+| Workflow Management | Participates | Primary | Optional | No |
+| Audit Records | Benefits from visibility | Primary | Optional | No |
+| Transaction Visibility | Receives status | Primary | Optional | No |
+| Custody | No | No | Primary | Primary |
+| FX Execution | No | No | Primary | Primary |
+| Payout Execution | Receives outcome | No | Primary | Primary |
+| Settlement | No | No | Primary | Primary |
+| KYC Decision | Provides information | Support Only | Primary | No |
+| AML Decision | No | Support Only | Primary | No |
+| Sanctions Screening | No | Support Only | Primary | No |
+| PEP Screening | No | Support Only | Primary | No |
+| Regulatory Reporting | No | No | Primary | Optional |
+| Consumer Protection | Receives protection | Support | Primary | Optional |
+| Complaints Handling | Initiates issue | Shared | Primary | Optional |
+| Customer Funds | Owns funds | No | Primary where required | Primary where required |
+| Required Licenses | No | No | Primary | Primary |
 
 ## SierraYai Does
 
@@ -63,12 +75,14 @@ SierraYai is not intended to:
 - hold funds
 - custody assets
 - operate settlement
+- execute FX as principal
+- execute payout as principal
 - perform money transmission
 - act as a bank
 - act as a mobile money operator
 - act as entity-of-record by default
 
-## Questions For September Meetings
+## Questions For Review
 
 1. Is this responsibility split acceptable?
 2. Which responsibilities must legally remain with licensed partners?
@@ -84,3 +98,9 @@ A regulator, lawyer, bank, or mobile money provider should be able to review thi
 - what SierraYai does
 - what SierraYai does not do
 - where legal confirmation is still required
+
+## Clarifying Note
+
+This matrix describes an intended responsibility split only.
+
+Actual legal acceptability of this split requires confirmation from local counsel, regulators, and licensed partners.

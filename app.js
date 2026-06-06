@@ -12,8 +12,17 @@ const expressLayouts = require('express-ejs-layouts');
 const nodemailer = require('nodemailer');
 const { DatabaseSync } = require('node:sqlite');
 const { ensurePoolSchema: ensureWorldCupPoolSchema, seedWorldCup2026 } = require('./scripts/seed-worldcup2026');
+const {
+  compliancePresentation,
+  validateStartupCompliance
+} = require('./compliance/guardrails');
 
 dotenv.config();
+
+const complianceStartup = validateStartupCompliance(process.env);
+if (!complianceStartup.ok) {
+  throw new Error(`Compliance configuration error: ${complianceStartup.issues.join(' ')}`);
+}
 
 const app = express();
 const PORT = Number(process.env.PORT || 3010);
@@ -72,6 +81,7 @@ fs.mkdirSync(dataDir, { recursive: true });
 
 const db = new DatabaseSync(dbPath);
 let mailTransport = null;
+const complianceState = compliancePresentation(process.env);
 
 function resolvePoolLoginMode() {
   if (POOL_LOGIN_MODE_RAW === 'code' || POOL_LOGIN_MODE_RAW === 'magic') {
@@ -1481,12 +1491,15 @@ const predictionLimiter = rateLimit({
 });
 
 app.use((req, res, next) => {
+  res.setHeader('X-SierraYai-Compliance-Mode', complianceState.mode);
+  res.setHeader('X-SierraYai-Regulated-Service-Active', String(complianceState.regulated_service_active));
   res.locals.isAuthenticated = Boolean(req.session.user);
   res.locals.isPoolAuthenticated = Boolean(req.session.pool_player_id);
   res.locals.flash = consumeFlash(req);
   res.locals.csrfToken = ensureCsrfToken(req);
   res.locals.topicLabels = TOPIC_LABELS;
   res.locals.topicOptions = TOPIC_OPTIONS;
+  res.locals.complianceState = complianceState;
   next();
 });
 
@@ -1496,7 +1509,8 @@ app.get('/', (_req, res) => {
 
 app.get('/api/music-tracks', (_req, res) => {
   res.json({
-    tracks: listActiveMusicTracks()
+    tracks: listActiveMusicTracks(),
+    compliance: complianceState
   });
 });
 

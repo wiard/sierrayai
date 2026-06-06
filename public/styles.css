@@ -97,6 +97,16 @@ img {
   font-size: 0.96rem;
 }
 
+.flash-info {
+  border-color: #f2d48a;
+  background: #fff8db;
+  color: #6b4f00;
+}
+
+.compliance-banner {
+  margin-top: 0.75rem;
+}
+
 .flash-success {
   border-color: #b7e4c7;
   background: #edfdf2;

@@ -2,9 +2,38 @@
 
 Sierrayai is a mobile-first publishing app for `sierrayai.com` with the subtitle _eyes on Sierra Leone_. It runs on Node.js, Express, EJS, and SQLite and presents posts in a narrow phone-style feed.
 
+Top-level governance:
+
+- [SIERRAYAI_CONSTITUTION.md](/Users/wiardvasen/sierrayai/SIERRAYAI_CONSTITUTION.md)
+
+This constitution contains the highest architecture and governance principles for SierraYai. The architecture, governance, and compliance documents in this repository should be read as implementations of that constitutional layer.
+
 Compliance readiness:
 
 - [docs/compliance/](/Users/wiardvasen/sierrayai/docs/compliance/)
+
+Regulatory boundary note:
+
+- SierraYai is intended to remain a software, coordination, and transparency layer unless future legal analysis, licensing decisions, or licensed-partner structures explicitly authorize broader financial activity.
+
+## Neutral Stack Governance
+
+SierraYai is intended to remain a neutral software stack.
+
+That matters because the project should not drift accidentally from community software and orchestration infrastructure into custody, money transmission, FX execution, payout execution, or other regulated financial activity.
+
+The preferred model is partner-led execution:
+
+- SierraYai provides software, workflow, routing, audit, and transparency infrastructure
+- licensed or otherwise authorized partners perform regulated financial activity where required
+
+New payment-adjacent or wallet-adjacent features should be evaluated before implementation using the governance documents here:
+
+- [SIERRAYAI_CONSTITUTION.md](/Users/wiardvasen/sierrayai/SIERRAYAI_CONSTITUTION.md)
+- [docs/architecture/SIERRAYAI_NEUTRAL_STACK_PRINCIPLE.md](/Users/wiardvasen/sierrayai/docs/architecture/SIERRAYAI_NEUTRAL_STACK_PRINCIPLE.md)
+- [docs/governance/FEATURE_BOUNDARY_TEST.md](/Users/wiardvasen/sierrayai/docs/governance/FEATURE_BOUNDARY_TEST.md)
+- [docs/compliance/RESPONSIBILITY_MATRIX.md](/Users/wiardvasen/sierrayai/docs/compliance/RESPONSIBILITY_MATRIX.md)
+- [docs/compliance/SIERRAYAI_POSITIONING_STATEMENT.md](/Users/wiardvasen/sierrayai/docs/compliance/SIERRAYAI_POSITIONING_STATEMENT.md)
 
 ## Local start on murende
 

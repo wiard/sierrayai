@@ -86,5 +86,6 @@ For external conversations, start with:
 - [WHAT_SIERRAYAI_DOES_NOT_DO.md](/Users/wiardvasen/sierrayai/docs/compliance/WHAT_SIERRAYAI_DOES_NOT_DO.md)
 - [RESPONSIBILITY_MATRIX.md](/Users/wiardvasen/sierrayai/docs/compliance/RESPONSIBILITY_MATRIX.md)
 - [SEPTEMBER_MEETING_BRIEF.md](/Users/wiardvasen/sierrayai/docs/compliance/SEPTEMBER_MEETING_BRIEF.md)
+- [SIERRAYAI_POSITIONING_STATEMENT.md](/Users/wiardvasen/sierrayai/docs/compliance/SIERRAYAI_POSITIONING_STATEMENT.md)
 
 This document is intended to summarize SierraYai's preferred operating boundary in one page.
