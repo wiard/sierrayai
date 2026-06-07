@@ -14,6 +14,7 @@ const {
 } = require('../compliance/guardrails');
 
 const landingHtml = fs.readFileSync(path.join(__dirname, '..', 'public', 'index.html'), 'utf8');
+const partnerEcosystemHtml = fs.readFileSync(path.join(__dirname, '..', 'public', 'partner-ecosystem.html'), 'utf8');
 
 test('production mode fails without compliance config when live payment mode is enabled', () => {
   const result = validateStartupCompliance({
@@ -129,4 +130,18 @@ test('UI text does not suggest SierraYai holds funds, executes FX, or performs p
   assert.doesNotMatch(landingHtml, /SierraYai exchanges currency/i);
   assert.doesNotMatch(landingHtml, /SierraYai pays receiver/i);
   assert.match(landingHtml, /executed through licensed partners|licensed partner|authorized partner/i);
+});
+
+test('partner ecosystem page presents future services as partner-enabled rather than current SierraYai services', () => {
+  assert.match(partnerEcosystemHtml, /Future partner-enabled services/i);
+  assert.match(partnerEcosystemHtml, /These services are not currently offered by SierraYai/i);
+  assert.match(partnerEcosystemHtml, /Future Partner Service/i);
+});
+
+test('partner ecosystem page does not claim SierraYai provides savings, loans, insurance, or payout services itself', () => {
+  assert.doesNotMatch(partnerEcosystemHtml, /SierraYai savings/i);
+  assert.doesNotMatch(partnerEcosystemHtml, /SierraYai loans/i);
+  assert.doesNotMatch(partnerEcosystemHtml, /SierraYai insurance/i);
+  assert.doesNotMatch(partnerEcosystemHtml, /SierraYai pays out/i);
+  assert.match(partnerEcosystemHtml, /licensed, authorized, or participating partners/i);
 });
