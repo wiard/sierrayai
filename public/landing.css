@@ -77,7 +77,7 @@ a { color: inherit; text-decoration: none; }
 .hero-inner {
   display: grid;
   gap: 1.05rem;
-  max-width: 64rem;
+  max-width: 760px;
 }
 .compliance-banner-static {
   display: inline-block;
@@ -100,12 +100,14 @@ a { color: inherit; text-decoration: none; }
 h1, h2, h3, p, blockquote { margin-top: 0; }
 h1, h2, h3 { letter-spacing: 0; }
 h1 {
-  max-width: 12ch;
+  max-width: 760px;
   margin-bottom: 0;
   color: var(--green);
   font-size: clamp(3rem, 9vw, 6rem);
   font-weight: 950;
-  line-height: 0.96;
+  line-height: 0.98;
+  word-break: normal;
+  overflow-wrap: normal;
 }
 h2 {
   max-width: 14ch;
@@ -420,4 +422,319 @@ blockquote {
   h2 { font-size: clamp(1.9rem, 9vw, 2.6rem); }
   .hero-support { padding-left: 0.8rem; }
   .hero-actions .button { width: 100%; }
+}
+
+
+/* Hero and partner ecosystem layout fixes */
+.hero {
+  padding: clamp(3rem, 8vw, 6rem) 0;
+}
+
+.hero h1 {
+  width: 100%;
+  max-width: 760px;
+  line-height: 0.98;
+  letter-spacing: 0;
+  word-break: normal;
+  overflow-wrap: normal;
+  white-space: normal;
+}
+
+.hero p {
+  word-break: normal;
+  overflow-wrap: normal;
+}
+
+.compliance-banner-static {
+  position: static;
+  max-width: 680px;
+  width: fit-content;
+}
+
+.partner-hero {
+  background: var(--sand);
+}
+
+.partner-hero .hero-inner {
+  max-width: 820px;
+}
+
+.partner-subtitle {
+  max-width: 760px;
+  margin: 0;
+  color: #342b1c;
+  font-size: clamp(1.2rem, 2.8vw, 1.65rem);
+  font-weight: 760;
+  line-height: 1.35;
+}
+
+.disclaimer-box,
+.governance-note {
+  max-width: 820px;
+  margin: 0;
+  padding: 1rem 1.1rem;
+  border: 1px solid rgba(0, 80, 157, 0.2);
+  border-radius: 8px;
+  background: #fff;
+  color: #334139;
+  font-size: 1rem;
+  font-weight: 700;
+  line-height: 1.55;
+  box-shadow: var(--shadow);
+}
+
+.partner-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 1rem;
+}
+
+.partner-tile {
+  display: grid;
+  gap: 0.65rem;
+  min-height: 13rem;
+  align-content: start;
+  padding: 1.25rem;
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  background: #fff;
+  box-shadow: var(--shadow);
+}
+
+.partner-tile h2 {
+  max-width: none;
+  margin: 0;
+  color: var(--green);
+  font-size: 1.35rem;
+  line-height: 1.1;
+}
+
+.partner-status {
+  width: fit-content;
+  margin: 0;
+  padding: 0.35rem 0.55rem;
+  border-radius: 6px;
+  background: var(--blue-soft);
+  color: #173f67;
+  font-size: 0.78rem;
+  font-weight: 900;
+  text-transform: uppercase;
+}
+
+.partner-tile p:last-child {
+  margin: 0;
+  color: var(--muted);
+  font-size: 1rem;
+  line-height: 1.55;
+}
+
+@media (max-width: 860px) {
+  .partner-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@media (max-width: 700px) {
+  .hero {
+    padding: 48px 0;
+  }
+
+  .hero h1 {
+    font-size: clamp(2.4rem, 13vw, 4rem);
+  }
+
+  .compliance-banner-static {
+    width: 100%;
+  }
+}
+
+@media (max-width: 560px) {
+  .partner-grid {
+    grid-template-columns: 1fr;
+  }
+}
+
+/* Live hero layout safety override */
+.hero,
+.payment-section,
+.payment-hero,
+.payments-hero,
+.landing-hero,
+.hero-card,
+.payment-card {
+  position: relative;
+}
+
+.hero-inner,
+.hero-content,
+.payment-hero-content,
+.payments-hero-content,
+.landing-hero-content,
+.payment-card > div:first-child {
+  width: 100%;
+  max-width: 860px;
+  min-width: 0;
+}
+
+.hero h1,
+.payment-section h1,
+.payment-section h2,
+.payment-hero h1,
+.payment-hero h2,
+.payments-hero h1,
+.payments-hero h2,
+.landing-hero h1,
+.landing-hero h2,
+.hero-title {
+  width: auto;
+  max-width: 820px;
+  min-width: 0;
+  display: block;
+  white-space: normal;
+  word-break: normal;
+  overflow-wrap: normal;
+  line-height: 0.95;
+  letter-spacing: -0.05em;
+}
+
+.payment-card {
+  grid-template-columns: 1fr;
+  max-width: min(1080px, calc(100% - 32px));
+}
+
+.hero-badge,
+.payment-badge,
+.payments-badge,
+.compliance-badge,
+.payment-section .button-payment {
+  position: static;
+  display: inline-flex;
+  width: auto;
+  max-width: 100%;
+  margin: 0 0 16px;
+}
+
+.hero-disclaimer,
+.compliance-note,
+.demo-banner,
+.payment-section .payment-trust {
+  position: static;
+  max-width: 820px;
+  margin: 0 0 24px;
+}
+
+.payment-section .eyebrow {
+  margin-bottom: 0.7rem;
+}
+
+.payment-section p:last-child {
+  max-width: 760px;
+}
+
+@media (max-width: 760px) {
+  .hero h1,
+  .payment-section h2,
+  .hero-title {
+    max-width: 100%;
+    font-size: clamp(2.4rem, 12vw, 3.8rem);
+  }
+
+  .payment-section .button-payment {
+    width: fit-content;
+  }
+}
+
+/* Partner ecosystem service panels */
+.ecosystem-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: clamp(1rem, 2vw, 1.25rem);
+  align-items: stretch;
+}
+
+.ecosystem-card {
+  position: relative;
+  display: flex;
+  min-height: 15rem;
+  flex-direction: column;
+  gap: 0.85rem;
+  justify-content: flex-start;
+  padding: clamp(1.15rem, 2.4vw, 1.5rem);
+  border: 1px solid rgba(67, 54, 35, 0.12);
+  border-radius: 12px;
+  background: linear-gradient(180deg, #ffffff 0%, #f8fbf7 100%);
+  box-shadow: 0 16px 36px rgba(44, 36, 24, 0.09);
+}
+
+.ecosystem-card.available {
+  border-color: rgba(45, 90, 39, 0.28);
+  background: linear-gradient(180deg, #eff8ef 0%, #ffffff 72%);
+  box-shadow: 0 20px 42px rgba(45, 90, 39, 0.14);
+}
+
+.ecosystem-card.future {
+  background: linear-gradient(180deg, #ffffff 0%, #f4f8fc 100%);
+}
+
+.ecosystem-status {
+  width: fit-content;
+  max-width: 100%;
+  margin: 0;
+  padding: 0.38rem 0.62rem;
+  border: 1px solid rgba(0, 80, 157, 0.16);
+  border-radius: 999px;
+  background: var(--blue-soft);
+  color: #173f67;
+  font-size: 0.75rem;
+  font-weight: 900;
+  line-height: 1.1;
+  text-transform: uppercase;
+}
+
+.ecosystem-card.available .ecosystem-status {
+  border-color: rgba(45, 90, 39, 0.28);
+  background: #e4f4e3;
+  color: var(--green);
+}
+
+.ecosystem-card h2 {
+  max-width: none;
+  margin: 0;
+  color: var(--green);
+  font-size: clamp(1.35rem, 2.2vw, 1.75rem);
+  font-weight: 920;
+  line-height: 1.06;
+}
+
+.ecosystem-card p {
+  margin: 0;
+  color: #445148;
+  font-size: 1rem;
+  line-height: 1.55;
+}
+
+.ecosystem-card .ecosystem-footer {
+  margin-top: auto;
+  padding-top: 1rem;
+  color: #6a746d;
+  font-size: 0.82rem;
+  font-weight: 850;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+}
+
+@media (max-width: 920px) {
+  .ecosystem-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@media (max-width: 620px) {
+  .ecosystem-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .ecosystem-card {
+    min-height: auto;
+  }
 }
