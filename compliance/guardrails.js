@@ -1,6 +1,23 @@
 const PAYMENT_MODES = new Set(['disabled', 'demo', 'live']);
 const REGULATORY_MODES = new Set(['review_required', 'approved']);
 const PARTNER_MODES = new Set(['none', 'licensed_partner']);
+const TRANSFER_DEMO_STATES = Object.freeze([
+  'DRAFT',
+  'SENDER_CREATED',
+  'RECEIVER_CREATED',
+  'RECEIVER_SELECTED',
+  'AMOUNT_ENTERED',
+  'CHECKS_READY',
+  'AWAITING_BANK_AUTHORIZATION',
+  'BANK_APPROVED',
+  'WALLET_TRANSFER_CREATED',
+  'BLOCKCHAIN_SUBMITTED',
+  'BLOCKCHAIN_PENDING_CONFIRMATION',
+  'BLOCKCHAIN_CONFIRMED',
+  'RECEIVER_WALLET_CREDITED',
+  'RECEIVER_LOCAL_CONVERSION_AVAILABLE',
+  'COMPLETED',
+]);
 
 function normalizeEnum(value, allowed, fallback) {
   const normalized = String(value || '').trim().toLowerCase();
@@ -92,6 +109,47 @@ function requireTransferFinalization(transfer = {}) {
   return { ok: true };
 }
 
+function canAdvanceTransferDemoState(currentState, nextState, context = {}) {
+  const currentIndex = TRANSFER_DEMO_STATES.indexOf(currentState);
+  const nextIndex = TRANSFER_DEMO_STATES.indexOf(nextState);
+
+  if (currentIndex === -1 || nextIndex === -1) {
+    return { ok: false, code: 'unknown_transfer_demo_state' };
+  }
+
+  if (nextIndex !== currentIndex + 1) {
+    return { ok: false, code: 'invalid_transfer_demo_state_transition' };
+  }
+
+  if (nextState === 'BANK_APPROVED' && context.bankApproval !== true && context.partnerApproval !== true) {
+    return { ok: false, code: 'bank_approval_requires_partner_or_bank_approval' };
+  }
+
+  if (
+    nextState === 'BLOCKCHAIN_CONFIRMED' &&
+    !String(context.transactionHash || context.partnerBlockchainReference || '').trim()
+  ) {
+    return { ok: false, code: 'blockchain_confirmation_requires_reference' };
+  }
+
+  if (
+    nextState === 'RECEIVER_WALLET_CREDITED' &&
+    !String(context.receiverWalletReference || '').trim()
+  ) {
+    return { ok: false, code: 'receiver_wallet_credit_requires_wallet_reference' };
+  }
+
+  if (
+    nextState === 'COMPLETED' &&
+    context.receiverLocalConversionAvailable !== true &&
+    context.receiverAcknowledged !== true
+  ) {
+    return { ok: false, code: 'completion_requires_receiver_conversion_or_acknowledgement' };
+  }
+
+  return { ok: true };
+}
+
 function compliancePresentation(env = process.env) {
   const config = getComplianceConfig(env);
   const live = config.regulatedServiceActive;
@@ -111,10 +169,12 @@ function compliancePresentation(env = process.env) {
 }
 
 module.exports = {
+  canAdvanceTransferDemoState,
   compliancePresentation,
   getComplianceConfig,
   requireFxAuthorization,
   requirePayoutAuthorization,
   requireTransferFinalization,
+  TRANSFER_DEMO_STATES,
   validateStartupCompliance,
 };

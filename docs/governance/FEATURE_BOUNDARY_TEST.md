@@ -47,6 +47,7 @@ If any answer suggests SierraYai’s role expands beyond software, orchestration
 | savings dashboard | `PASS` | A read-only visibility surface can strengthen transparency without moving custody or execution into SierraYai. |
 | analytics | `PASS` | Analytics strengthens audit and workflow infrastructure if it does not imply fund ownership or regulated execution. |
 | partner routing | `REQUIRES REVIEW` | Routing may fit SierraYai’s role, but the feature must clearly keep the partner as the regulated executor where required. |
+| transfer workflow demo | `PASS` | A user-facing workflow demo can pass if SierraYai only coordinates status, checks, and audit visibility while banks, wallet providers, and authorized partners perform regulated actions. |
 | custody wallet | `REJECT` | A SierraYai custody wallet would move asset control into SierraYai. |
 | FX execution | `REJECT` | Direct FX execution would make SierraYai perform a regulated financial activity unless clearly externalized to a licensed or otherwise authorized partner. |
 | payout execution | `REJECT` | Direct payout execution would push SierraYai into a regulated money-movement role. |

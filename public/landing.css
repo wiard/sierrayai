@@ -366,6 +366,101 @@ blockquote {
   padding: clamp(1.25rem, 4vw, 2.4rem);
 }
 .payment-card p { margin-bottom: 0; }
+.payment-copy,
+.workflow-panel,
+.workflow-actions {
+  display: grid;
+  gap: 0.9rem;
+}
+.workflow-disclaimer {
+  padding: 1rem 1.05rem;
+  border: 1px solid rgba(0, 80, 157, 0.14);
+  border-radius: 14px;
+  background: #f7fbff;
+  color: #32414f;
+  font-size: 0.97rem;
+  line-height: 1.6;
+}
+.workflow-actions {
+  grid-template-columns: repeat(2, minmax(0, max-content));
+  align-items: start;
+  gap: 0.75rem;
+}
+.button-secondary {
+  border: 1px solid rgba(0, 80, 157, 0.2);
+  color: var(--blue);
+  background: #fff;
+}
+.workflow-panel {
+  max-width: 34rem;
+  padding: 1.1rem;
+  border: 1px solid var(--line);
+  border-radius: 16px;
+  background: #fffdf9;
+}
+.workflow-header {
+  display: grid;
+  gap: 0.4rem;
+}
+.workflow-label,
+.workflow-state {
+  margin: 0;
+}
+.workflow-label {
+  color: var(--green);
+  font-size: 0.84rem;
+  font-weight: 900;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
+.workflow-state {
+  color: #35433a;
+  font-size: 0.94rem;
+  font-weight: 700;
+}
+.workflow-steps,
+.workflow-actors {
+  display: grid;
+  gap: 0.7rem;
+  margin: 0;
+  padding-left: 1.2rem;
+  color: #3f4a40;
+}
+.workflow-steps li,
+.workflow-actors li {
+  line-height: 1.5;
+}
+.workflow-steps li strong,
+.workflow-actors li strong {
+  display: block;
+  margin-bottom: 0.15rem;
+  color: #1f2a24;
+}
+.workflow-steps li span {
+  display: block;
+}
+.workflow-state-grid {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.45rem;
+}
+.workflow-state-grid span {
+  display: inline-flex;
+  min-height: 2rem;
+  align-items: center;
+  padding: 0.35rem 0.6rem;
+  border: 1px solid rgba(67, 54, 35, 0.12);
+  border-radius: 999px;
+  background: #fff;
+  color: #59655d;
+  font-size: 0.78rem;
+  font-weight: 800;
+}
+.workflow-state-grid .state-active {
+  border-color: rgba(0, 80, 157, 0.18);
+  color: #fff;
+  background: var(--blue);
+}
 .site-footer {
   border-top: 1px solid rgba(67, 54, 35, 0.14);
   padding: 1.35rem 0;
@@ -411,6 +506,7 @@ blockquote {
   .panel-link,
   .payment-action,
   .payment-card .button { width: 100%; }
+  .workflow-actions { grid-template-columns: 1fr; }
 }
 
 @media (max-width: 420px) {

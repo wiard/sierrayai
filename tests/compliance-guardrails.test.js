@@ -1,13 +1,19 @@
 const test = require('node:test');
 const assert = require('node:assert/strict');
+const fs = require('node:fs');
+const path = require('node:path');
 
 const {
+  canAdvanceTransferDemoState,
   compliancePresentation,
   requireFxAuthorization,
   requirePayoutAuthorization,
   requireTransferFinalization,
+  TRANSFER_DEMO_STATES,
   validateStartupCompliance,
 } = require('../compliance/guardrails');
+
+const landingHtml = fs.readFileSync(path.join(__dirname, '..', 'public', 'index.html'), 'utf8');
 
 test('production mode fails without compliance config when live payment mode is enabled', () => {
   const result = validateStartupCompliance({
@@ -60,4 +66,67 @@ test('mock mode is never presented as a live regulated service', () => {
   assert.equal(result.mock_or_demo, true);
   assert.equal(result.regulated_service_active, false);
   assert.match(result.message, /No live regulated USDT-to-Leone service should be inferred/);
+});
+
+test('transfer demo CTA does not present SierraYai as the sender', () => {
+  assert.doesNotMatch(landingHtml, /Send money with SierraYai/i);
+  assert.match(landingHtml, /Continue to your bank|Authorize with funding partner/);
+});
+
+test('landing page contains a neutral-stack workflow disclaimer', () => {
+  assert.match(
+    landingHtml,
+    /This is a software workflow demo\. SierraYai does not hold funds, execute FX, provide custody, or perform payouts\./
+  );
+});
+
+test('state machine cannot reach BANK_APPROVED without bank or partner approval', () => {
+  const result = canAdvanceTransferDemoState('AWAITING_BANK_AUTHORIZATION', 'BANK_APPROVED', {});
+  assert.equal(result.ok, false);
+  assert.equal(result.code, 'bank_approval_requires_partner_or_bank_approval');
+});
+
+test('state machine cannot reach BLOCKCHAIN_CONFIRMED without a transaction or partner blockchain reference', () => {
+  const result = canAdvanceTransferDemoState('BLOCKCHAIN_PENDING_CONFIRMATION', 'BLOCKCHAIN_CONFIRMED', {});
+  assert.equal(result.ok, false);
+  assert.equal(result.code, 'blockchain_confirmation_requires_reference');
+});
+
+test('state machine cannot reach RECEIVER_WALLET_CREDITED without a receiver wallet reference', () => {
+  const result = canAdvanceTransferDemoState('BLOCKCHAIN_CONFIRMED', 'RECEIVER_WALLET_CREDITED', {});
+  assert.equal(result.ok, false);
+  assert.equal(result.code, 'receiver_wallet_credit_requires_wallet_reference');
+});
+
+test('state machine cannot reach COMPLETED without receiver-side local conversion availability or acknowledgement', () => {
+  const result = canAdvanceTransferDemoState('RECEIVER_LOCAL_CONVERSION_AVAILABLE', 'COMPLETED', {});
+  assert.equal(result.ok, false);
+  assert.equal(result.code, 'completion_requires_receiver_conversion_or_acknowledgement');
+});
+
+test('state machine defines the expected neutral workflow order', () => {
+  assert.deepEqual(TRANSFER_DEMO_STATES, [
+    'DRAFT',
+    'SENDER_CREATED',
+    'RECEIVER_CREATED',
+    'RECEIVER_SELECTED',
+    'AMOUNT_ENTERED',
+    'CHECKS_READY',
+    'AWAITING_BANK_AUTHORIZATION',
+    'BANK_APPROVED',
+    'WALLET_TRANSFER_CREATED',
+    'BLOCKCHAIN_SUBMITTED',
+    'BLOCKCHAIN_PENDING_CONFIRMATION',
+    'BLOCKCHAIN_CONFIRMED',
+    'RECEIVER_WALLET_CREDITED',
+    'RECEIVER_LOCAL_CONVERSION_AVAILABLE',
+    'COMPLETED',
+  ]);
+});
+
+test('UI text does not suggest SierraYai holds funds, executes FX, or performs payout', () => {
+  assert.doesNotMatch(landingHtml, /SierraYai holds funds/i);
+  assert.doesNotMatch(landingHtml, /SierraYai exchanges currency/i);
+  assert.doesNotMatch(landingHtml, /SierraYai pays receiver/i);
+  assert.match(landingHtml, /executed through licensed partners|licensed partner|authorized partner/i);
 });
