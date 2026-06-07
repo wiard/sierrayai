@@ -1507,6 +1507,10 @@ app.get('/', (_req, res) => {
   res.sendFile(path.join(__dirname, 'public', 'index.html'));
 });
 
+app.get('/partner-ecosystem', (_req, res) => {
+  res.sendFile(path.join(__dirname, 'public', 'partner-ecosystem.html'));
+});
+
 app.get('/api/music-tracks', (_req, res) => {
   res.json({
     tracks: listActiveMusicTracks(),
