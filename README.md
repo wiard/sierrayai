@@ -35,6 +35,12 @@ New payment-adjacent or wallet-adjacent features should be evaluated before impl
 - [docs/compliance/RESPONSIBILITY_MATRIX.md](/Users/wiardvasen/sierrayai/docs/compliance/RESPONSIBILITY_MATRIX.md)
 - [docs/compliance/SIERRAYAI_POSITIONING_STATEMENT.md](/Users/wiardvasen/sierrayai/docs/compliance/SIERRAYAI_POSITIONING_STATEMENT.md)
 
+## Supported Network Infrastructure
+
+SierraYai is designed as a neutral coordination layer that may interoperate with multiple blockchain and payment networks, including TRON, Cardano, bank/mobile-money partner networks, and additional partner-approved networks over time.
+
+See: docs/architecture/SUPPORTED_NETWORK_INFRASTRUCTURE.md
+
 ## Local start on murende
 
 The source app lives in:

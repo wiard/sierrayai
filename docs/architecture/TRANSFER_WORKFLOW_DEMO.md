@@ -87,10 +87,10 @@ Preferred wording:
 
 Avoid:
 
-- SierraYai sends money
-- SierraYai holds funds
-- SierraYai exchanges currency
-- SierraYai pays receiver
+- Language implying SierraYai initiates or performs money movement
+- Language implying SierraYai holds, controls, or custodies funds
+- Language implying SierraYai executes currency exchange
+- Language implying SierraYai performs receiver payouts
 - Deposit with SierraYai
 - SierraYai wallet
 
